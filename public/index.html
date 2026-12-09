@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tender Management System — Bug Report</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Tender Management System</h1>
+    <p>Bug Report Form</p>
+  </div>
+  <div class="head-actions">
+    <span id="userBadge" class="user-badge" hidden></span>
+    <button id="logoutBtn" type="button" class="button secondary" hidden>Log out</button>
+    <a id="exportLink" class="button secondary" href="/api/export.csv">Download CSV (Bug_Report.csv)</a>
+    <button id="refreshBtn" type="button" class="button secondary" hidden>Refresh list</button>
+    <a id="directoryBtn" class="button secondary" href="/users.html" hidden>Users &amp; Units page</a>
+  </div>
+</header>
+
+<!-- Login screen: shown until the user logs in. Name is asked once, at registration. -->
+<section id="authScreen" class="auth-wrap">
+  <div class="card auth-card">
+    <h2 id="authTitle">Log in</h2>
+    <p class="hint">First time here? Choose “Create account”, write your name once, and choose a username and password. After that, log in with your username and password. Your name is remembered for 30 days.</p>
+    <div class="tabs" role="tablist">
+      <button id="loginTab" type="button" class="tab active">Log in</button>
+      <button id="registerTab" type="button" class="tab">Create account</button>
+    </div>
+
+    <form id="loginForm">
+      <label>Username<input name="username" required autocomplete="username" placeholder="Your username"></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Your password"></label>
+      <p class="error" role="alert" data-auth-error></p>
+      <button type="submit" class="button primary wide">Log in</button>
+    </form>
+
+    <form id="registerForm" hidden>
+      <label>Your name<input name="name" required maxlength="80" autocomplete="name" placeholder="Example: Sara Ahmed"></label>
+      <label>Username<input name="username" required autocomplete="username" placeholder="3 to 30 letters or numbers"></label>
+      <label>Password<input name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 signs"></label>
+      <label>Password again<input name="password2" type="password" required autocomplete="new-password" placeholder="Write the password again"></label>
+      <p class="error" role="alert" data-auth-error></p>
+      <button type="submit" class="button primary wide">Create account</button>
+    </form>
+  </div>
+</section>
+
+<main id="appMain" hidden>
+  <section class="card">
+    <div class="list-head">
+      <h2 id="formTitle">New bug report</h2>
+      <button id="cancelEditBtn" type="button" class="button secondary small" hidden>Cancel edit</button>
+    </div>
+    <p class="hint">Fields follow your template: BUG_ID, Bug_Title, Description, Preconditions, Steps To Reproduce, Expected Results, Actual Results, Priority, Severity, Type, Attachment. Your draft saves by itself on this device, so you do not lose it if the page closes.</p>
+    <form id="bugForm">
+      <div class="grid">
+        <label>Bug title *<input name="title" required maxlength="200" placeholder="Example: Bid button shows error after deadline"></label>
+        <label>User you tested *
+          <select id="testedUserSelect" name="testedUsername" required>
+            <option value="">Choose the user you tested...</option>
+          </select>
+          <span class="hint">Pick the user from the website list. Unit fills by itself. <button id="refreshUsersBtn" type="button" class="button secondary small">Refresh users</button></span>
+        </label>
+        <label>Unit *
+          <select id="testedUnitSelect" name="unit" required>
+            <option value="">Choose a unit...</option>
+          </select>
+        </label>
+        <input id="nameDisplay" type="hidden" tabindex="-1">
+        <input id="unitDisplay" type="hidden" tabindex="-1">
+        <label>Module / Screen<input name="module" maxlength="80" placeholder="Example: Tenders / Bids / Evaluation"></label>
+        <label>Type
+          <select name="type">
+            <option>Functional</option><option>UI / Screen</option><option>Permission</option>
+            <option>Security</option><option>Data</option><option>Performance</option>
+            <option>Report / Export</option><option>Document Upload</option><option>Notification</option><option>Other</option>
+          </select>
+        </label>
+        <label>Priority
+          <select name="priority"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select>
+        </label>
+        <label>Severity
+          <select name="severity"><option>Minor</option><option selected>Major</option><option>Blocker</option></select>
+        </label>
+        <label>Status
+          <select name="status"><option>Open</option><option>In Progress</option><option>Fixed</option><option>Closed</option><option>Reopened</option></select>
+        </label>
+      </div>
+
+      <label>Description *<textarea name="description" required rows="3" placeholder="Write a short description of the problem."></textarea></label>
+      <label>Preconditions<textarea name="preconditions" rows="2" placeholder="What must be true before you start? Example: User is logged in as Bidder. Tender T-100 is open."></textarea></label>
+      <label>Steps to reproduce<textarea name="steps" rows="4" placeholder="1. Open Tenders.&#10;2. Click a tender.&#10;3. Click Submit Bid."></textarea></label>
+      <div class="grid two">
+        <label>Expected results<textarea name="expected" rows="3" placeholder="What must happen?"></textarea></label>
+        <label>Actual results<textarea name="actual" rows="3" placeholder="What happens now?"></textarea></label>
+      </div>
+
+      <div id="existingPhotos" hidden>
+        <p class="hint" style="margin-bottom:6px">Photos now on this bug. Tick a photo to remove it when you save.</p>
+        <div id="existingList" class="existing-photos"></div>
+      </div>
+
+      <label>Photos / screenshots
+        <span class="hint">You can add up to 5 photos in total. Max 10 MB for one photo. On a phone, use the camera.</span>
+        <input id="photoInput" type="file" name="photos" accept="image/png,image/jpeg,image/gif,image/webp" multiple>
+      </label>
+      <div id="preview" class="preview"></div>
+      <p id="formError" class="error" role="alert"></p>
+      <p id="formOk" class="ok" role="status"></p>
+      <button id="submitBtn" type="submit" class="button primary">Submit bug report</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="list-head">
+      <h2>Bug reports <span id="count"></span></h2>
+      <input id="search" type="search" placeholder="Search title, ID, module...">
+    </div>
+
+    <div class="filters">
+      <label>Severity
+        <select id="severityFilter">
+          <option value="">All severities</option><option>Blocker</option><option>Major</option><option>Minor</option>
+        </select>
+      </label>
+      <label>Priority
+        <select id="priorityFilter">
+          <option value="">All priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option>
+        </select>
+      </label>
+      <label>Type
+        <select id="typeFilter">
+          <option value="">All types</option><option>Functional</option><option>UI / Screen</option><option>Permission</option>
+          <option>Security</option><option>Data</option><option>Performance</option>
+          <option>Report / Export</option><option>Document Upload</option><option>Notification</option><option>Other</option>
+        </select>
+      </label>
+      <label>Status
+        <select id="statusFilter">
+          <option value="">All statuses</option><option>Open</option><option>In Progress</option><option>Fixed</option><option>Closed</option><option>Reopened</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sortSelect">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="severity">Severity: Blocker first</option>
+          <option value="priority">Priority: Critical first</option>
+          <option value="title">Title A to Z</option>
+        </select>
+      </label>
+      <label class="check-label"><input id="mineOnly" type="checkbox"> My bugs only</label>
+      <label>User
+        <select id="userFilter"><option value="">All users</option></select>
+      </label>
+      <label>Unit
+        <select id="unitFilter"><option value="">All units</option></select>
+      </label>
+    </div>
+    <div class="filter-actions">
+      <button id="clearFiltersBtn" type="button" class="button secondary small">Clear filters</button>
+      <button id="expandAllBtn" type="button" class="button secondary small">Expand all</button>
+      <button id="shrinkAllBtn" type="button" class="button secondary small">Shrink all</button>
+    </div>
+
+    <div id="list" class="list"></div>
+    <p id="empty" class="hint">No bug reports yet.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

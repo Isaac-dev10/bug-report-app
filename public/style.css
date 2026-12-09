@@ -1,0 +1,58 @@
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f3f5f8;color:#17202b}
+header{background:#0f3d5c;color:#fff;padding:18px 22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+header h1{font-size:22px;margin:0}header p{margin:4px 0 0;opacity:.85}
+.head-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.user-badge{background:#ffffff26;border-radius:999px;padding:6px 12px;font-weight:600}
+main{max-width:1080px;margin:0 auto;padding:20px;display:grid;gap:18px}
+.card{background:#fff;border:1px solid #d9e0e8;border-radius:12px;padding:20px}
+h2{margin-top:0;font-size:19px}
+label{display:block;font-weight:600;margin:14px 0}
+input,select,textarea{width:100%;margin-top:6px;padding:10px 12px;border:1px solid #b9c4d0;border-radius:8px;font:inherit;background:#fff;font-weight:400}
+textarea{resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}.grid.two{grid-template-columns:1fr 1fr}
+.button{display:inline-block;padding:10px 16px;border-radius:8px;border:1px solid transparent;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.button.primary{background:#0f766e;color:#fff}.button.primary:hover{background:#115e59}
+.button.secondary{background:#fff;color:#0f3d5c;border-color:#b9c4d0}
+.button.wide{width:100%}
+.small{padding:7px 11px;font-size:14px}
+.hint{color:#5b6b7c;font-weight:400;font-size:14px}
+.error{color:#b91c1c;min-height:1.2em}.ok{color:#047857;min-height:1.2em}
+.preview{display:flex;gap:10px;flex-wrap:wrap}.preview img{width:140px;height:100px;object-fit:cover;border-radius:8px;border:1px solid #d9e0e8}
+.list-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.list-head input[type=search]{max-width:320px;margin:0}
+.list{display:grid;gap:12px}
+.bug{border:1px solid #d9e0e8;border-radius:10px;padding:14px}
+.bug-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bug-top strong{font-size:16px}
+.toggle-btn{margin-left:auto}
+.snippet{margin:8px 0 0;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{background:#e8eff6;border-radius:999px;padding:3px 9px;font-size:13px}
+.badge.red{background:#fee2e2}.badge.amber{background:#fef3c7}.badge.green{background:#d1fae5}.badge.mine{background:#ccfbf1}
+.bug dl{display:grid;grid-template-columns:160px 1fr;gap:5px 12px;margin:12px 0}
+.bug dt{font-weight:700;color:#475569}.bug dd{margin:0;white-space:pre-wrap}
+.photos{display:flex;gap:10px;flex-wrap:wrap}.photos a img{width:180px;height:130px;object-fit:cover;border-radius:8px;border:1px solid #d9e0e8}
+.bug-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.bug-actions select{width:auto;margin:0}
+.existing-photos{display:flex;gap:12px;flex-wrap:wrap}
+.remove-photo{margin:0;font-weight:400;font-size:14px}
+.remove-photo img{display:block;width:140px;height:100px;object-fit:cover;border-radius:8px;border:1px solid #d9e0e8;margin-bottom:4px}
+.remove-photo input{width:auto;margin:0 4px 0 0}
+/* Login screen */
+.auth-wrap{max-width:440px;margin:28px auto;padding:0 16px}
+.auth-card{padding:24px}
+.tabs{display:flex;gap:8px;margin:14px 0 4px}
+.tab{flex:1;padding:10px;border:1px solid #b9c4d0;background:#f8fafc;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.tab.active{background:#0f3d5c;color:#fff;border-color:#0f3d5c}
+/* Filters */
+.filters{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:0 12px;align-items:end;margin-top:6px}
+.filters label{margin:8px 0}
+.check-label{display:flex;align-items:center;gap:7px;padding-bottom:12px;white-space:nowrap}
+.check-label input{width:auto;margin:0}
+.filter-actions{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+/* Users & Units HTML page inside the app */
+.dir-unit{margin:14px 0}.dir-unit h3{margin:0 0 8px;color:#0f3d5c}
+.dir-users{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.dir-card{border:1px solid #d9e0e8;border-radius:8px;padding:12px;background:#f8fafc}
+.dir-card b{display:block}.dir-card .hint{font-size:13px}
+@media(max-width:900px){.filters{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.grid,.grid.two{grid-template-columns:1fr}.bug dl{grid-template-columns:1fr}.filters{grid-template-columns:1fr}}

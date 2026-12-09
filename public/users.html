@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Users and Units — Tender Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Tender Management System</h1>
+    <p>Users &amp; Units</p>
+  </div>
+  <div class="head-actions">
+    <a class="button secondary" href="/">Back to bug report</a>
+    <button id="refreshBtn" type="button" class="button primary">Refresh</button>
+  </div>
+</header>
+
+<main id="usersMain">
+  <section class="card">
+    <div class="list-head">
+      <h2>Fetched users from the website</h2>
+      <span id="count" class="hint"></span>
+    </div>
+    <p class="hint">Click Refresh to get a fresh list from the website. Click “Use this user” to go back and fill the bug form.</p>
+    <p id="status" class="hint" role="status"></p>
+    <input id="search" type="search" placeholder="Search username, user name, or unit...">
+    <div id="list"></div>
+  </section>
+</main>
+<script src="users.js"></script>
+</body>
+</html>

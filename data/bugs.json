@@ -1,0 +1,54 @@
+[
+  {
+    "bugId": "BUG_1",
+    "user": "مستخدم مستودع الاشارة",
+    "username": "signal_inv_user",
+    "unit": "إدارة الإشارة",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "(go back) button is not working in reallocation page",
+    "description": "navigating to the Documents AND PRESSING reallocation request page as a un authorized user will show \r\n\r\na page showing \"Access Denied\"  and some  buttons are not working as intended",
+    "preconditions": "enter as normal user \r\n\r\nex: \" signal_inv_user\"",
+    "steps": "1-open tms\r\n\r\n2-sign in as normal user \" signal_inv_user\r\n\r\n3-navigate to Documents  reallocation request \r\n\r\n4-press on  reallocation request \r\n\r\n5- press go back",
+    "expected": "the user should be redirected \r\n\r\nto the previous page\r\n\r\n or the over view page",
+    "actual": "the user is returned\r\n\r\n back to the \"Accses denied page\"",
+    "priority": "Low",
+    "severity": "Minor",
+    "type": "Functional",
+    "module": "Documents",
+    "status": "In Progress",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "unauthorized.PNG",
+        "storedName": "BUG_1_mxge4iup_1_unauthorized.PNG",
+        "url": "/uploads/BUG_1_mxge4iup_1_unauthorized.PNG",
+        "size": 251727,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_2",
+    "user": "مدير إدارة الإشارة",
+    "username": "signal_director",
+    "unit": "إدارة الإشارة",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "access denied for a leader in documents",
+    "description": "navigating to the Documents AND PRESSING reallocation request page will show access denied",
+    "preconditions": "login as signal director",
+    "steps": "1-open tms\r\n\r\n2-sign in as leader user \" signal_director\r\n3-navigate to Documents  reallocation request \r\n\r\n4-press on  reallocation request",
+    "expected": "the reallocation page should appear",
+    "actual": "access denied page appeared",
+    "priority": "Medium",
+    "severity": "Major",
+    "type": "Functional",
+    "module": "Documents",
+    "status": "Open",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": []
+  }
+]
