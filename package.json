@@ -4,6 +4,14 @@
   "private": true,
   "description": "Local bug report form for Tender Management System, with login. No dependencies needed.",
   "scripts": {
+    "build:css": "tailwindcss -i src/input.css -o public/style.css --minify",
     "start": "node server.js"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "daisyui": "^5.8.3"
   }
 }

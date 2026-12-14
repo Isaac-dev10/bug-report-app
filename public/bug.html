@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bug detail — Tender Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-base-200 text-base-content">
+<header class="app-header bg-primary text-primary-content">
+  <div class="flex-1 min-w-0 leading-tight">
+    <div class="text-sm font-bold">Tender Management System</div>
+    <div class="text-xs opacity-80">Bug detail</div>
+  </div>
+  <nav class="app-header-actions">
+    <span id="userBadge" class="badge text-primary-content bg-white/15 rounded-full px-2.5 py-1 text-xs font-semibold" hidden></span>
+    <button id="logoutBtn" type="button" class="btn btn-ghost btn-xs text-primary-content" hidden>Log out</button>
+    <a class="btn btn-ghost btn-xs text-primary-content" href="/">Back to bug reports</a>
+  </nav>
+</header>
+
+<section id="authScreen" class="mx-auto w-full max-w-sm px-3 py-5" hidden>
+  <div class="card bg-base-100 shadow-sm">
+    <div class="card-body p-4">
+      <h2 class="card-title text-base">Log in first</h2>
+      <p class="text-xs text-base-content/60">Open the bug report page and log in. Then come back to this bug.</p>
+      <a class="btn btn-primary btn-sm w-full" href="/">Go to log in</a>
+    </div>
+  </div>
+</section>
+
+<main id="bugMain" class="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-8" hidden>
+  <p id="status" class="text-xs text-base-content/60 mb-2" role="status">Loading bug...</p>
+  <article id="detail" class="bug-detail card bg-base-100 shadow-sm" hidden>
+    <div class="card-body gap-4 p-4 sm:p-6">
+      <div class="gap-2">
+        <h2 id="bugTitle" class="card-title text-lg flex-wrap gap-2"></h2>
+        <div id="bugBadges" class="flex gap-2 flex-wrap"></div>
+      </div>
+      <dl id="bugFields"></dl>
+      <div class="border-t border-base-300 pt-4">
+        <h3 class="text-sm font-bold text-base-content/70 mb-2">Screenshots</h3>
+        <div id="bugPhotos" class="flex gap-3 flex-wrap"></div>
+      </div>
+      <div class="card-actions justify-end mt-3 items-end">
+        <label class="label gap-1.5">
+          <span class="label-text text-xs font-semibold">Status</span>
+          <select id="statusSelect" class="select select-sm w-40"></select>
+        </label>
+        <button id="editBtn" type="button" class="btn btn-ghost btn-sm" hidden>Edit</button>
+        <button id="deleteBtn" type="button" class="btn btn-error btn-sm" hidden>Delete</button>
+      </div>
+      <p id="detailError" class="text-error text-xs min-h-4 mt-1" role="alert"></p>
+    </div>
+  </article>
+</main>
+<script type="module" src="js/bug.js"></script>
+</body>
+</html>

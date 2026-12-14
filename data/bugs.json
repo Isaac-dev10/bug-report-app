@@ -31,17 +31,17 @@
   },
   {
     "bugId": "BUG_2",
-    "user": "مدير إدارة الإشارة",
-    "username": "signal_director",
+    "user": "مستخدم فرع التسعير, قائد فرع التسعير, مدير إدارة الإشارة, مستخدم فرع التجميع, قائد إدارة الإشارة",
+    "username": "signal_price_user, signal_price_leader, signal_director, signal_col_user, mmc_signals",
     "unit": "إدارة الإشارة",
     "testerUsername": "dev11",
     "testerName": "mario",
-    "title": "access denied for a leader in documents",
+    "title": "access denied for all the leaders in documents for the reallocation request",
     "description": "navigating to the Documents AND PRESSING reallocation request page will show access denied",
     "preconditions": "login as signal director",
     "steps": "1-open tms\r\n\r\n2-sign in as leader user \" signal_director\r\n3-navigate to Documents  reallocation request \r\n\r\n4-press on  reallocation request",
-    "expected": "the reallocation page should appear",
-    "actual": "access denied page appeared",
+    "expected": "the reallocation page should appear for the autohorized users",
+    "actual": "access denied page appeares",
     "priority": "Medium",
     "severity": "Major",
     "type": "Functional",
@@ -49,6 +49,1206 @@
     "status": "Open",
     "createdBy": "mario",
     "createdByUsername": "dev11",
-    "photos": []
+    "photos": [
+      {
+        "name": "unauthorized.PNG",
+        "storedName": "BUG_2_mxhe5cx2_1_unauthorized.PNG",
+        "url": "/uploads/BUG_2_mxhe5cx2_1_unauthorized.PNG",
+        "size": 251727,
+        "type": "image/png"
+      }
+    ],
+    "testedUsers": [
+      {
+        "username": "signal_price_user",
+        "name": "مستخدم فرع التسعير",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "signal_price_leader",
+        "name": "قائد فرع التسعير",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "signal_director",
+        "name": "مدير إدارة الإشارة",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "signal_col_user",
+        "name": "مستخدم فرع التجميع",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "mmc_signals",
+        "name": "قائد إدارة الإشارة",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      }
+    ],
+    "units": [
+      "إدارة الإشارة"
+    ]
+  },
+  {
+    "bugId": "BUG_4",
+    "user": "Super",
+    "username": "superadmin",
+    "testedUsers": [
+      {
+        "username": "superadmin",
+        "name": "Super",
+        "unit": "Platform (no unit)",
+        "unitCode": ""
+      }
+    ],
+    "units": [
+      "Platform (no unit)"
+    ],
+    "unit": "Platform (no unit)",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "Super User can create unusable units",
+    "description": "the super admin can create units but all of the created units wont be usable",
+    "preconditions": "login as a super admin",
+    "steps": "1-open tms\r\n2-login as super admin\r\n3-navigate to documnets/units\r\n4-create new unit",
+    "expected": "no units should be created or the units shoould be usable",
+    "actual": "the units are created but not usable",
+    "priority": "Medium",
+    "severity": "Minor",
+    "type": "Data",
+    "module": "management\\units",
+    "status": "Open",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "unitCreationSuperUser.PNG",
+        "storedName": "BUG_4_mxhsgegg_1_unitCreationSuperUser.PNG",
+        "url": "/uploads/BUG_4_mxhsgegg_1_unitCreationSuperUser.PNG",
+        "size": 89571,
+        "type": "image/png"
+      },
+      {
+        "name": "unitsSU.PNG",
+        "storedName": "BUG_4_mxhsgegg_2_unitsSU.PNG",
+        "url": "/uploads/BUG_4_mxhsgegg_2_unitsSU.PNG",
+        "size": 83793,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_5",
+    "user": "قائد هيئة التسليح",
+    "username": "arm_leader",
+    "testedUsers": [
+      {
+        "username": "arm_leader",
+        "name": "قائد هيئة التسليح",
+        "unit": "هيئة التسليح",
+        "unitCode": "ARMAMENT"
+      }
+    ],
+    "units": [
+      "هيئة التسليح"
+    ],
+    "unit": "هيئة التسليح",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "Unit Creation By ARM Leader",
+    "description": "arm leader created a unit",
+    "preconditions": "login as arm leader",
+    "steps": "1-open tms\r\n2-login as arm leader\r\n3-navigate to mangement/unit\r\n4-create  a new unit",
+    "expected": "the arm leader shouldnt be able to create a new unit",
+    "actual": "the arm leader can create a unit and even edit in existing ones",
+    "priority": "Medium",
+    "severity": "Major",
+    "type": "Permission",
+    "module": "management\\units",
+    "status": "Open",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "unitAL.PNG",
+        "storedName": "BUG_5_mxhsn7gq_1_unitAL.PNG",
+        "url": "/uploads/BUG_5_mxhsn7gq_1_unitAL.PNG",
+        "size": 87391,
+        "type": "image/png"
+      },
+      {
+        "name": "unitCreatedBYarmLeader.PNG",
+        "storedName": "BUG_5_mxhsn7gq_2_unitCreatedBYarmLeader.PNG",
+        "url": "/uploads/BUG_5_mxhsn7gq_2_unitCreatedBYarmLeader.PNG",
+        "size": 68775,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_6",
+    "user": "قائد إدارة الإشارة",
+    "username": "mmc_signals",
+    "testedUsers": [
+      {
+        "username": "mmc_signals",
+        "name": "قائد إدارة الإشارة",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      }
+    ],
+    "units": [
+      "إدارة الإشارة"
+    ],
+    "unit": "إدارة الإشارة",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "english text in arabic view",
+    "description": "english text remain in arabic view",
+    "preconditions": "login as MMC_signal or a leader",
+    "steps": "1-open tms\r\n2- navigate to workflow mangement \r\n3-choose workflows",
+    "expected": "all the texted is supposed to follow the chosen view",
+    "actual": "some text remains different than the chosen view",
+    "priority": "Low",
+    "severity": "Minor",
+    "type": "UI / Screen",
+    "module": "WorkFlow Managment/workflow",
+    "status": "Open",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "englishTextInArbicEnv.PNG",
+        "storedName": "BUG_6_mxhucrb4_1_englishTextInArbicEnv.PNG",
+        "url": "/uploads/BUG_6_mxhucrb4_1_englishTextInArbicEnv.PNG",
+        "size": 158457,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_7",
+    "user": "قائد هيئة التسليح, قائد إدارة الإشارة",
+    "username": "arm_leader, mmc_signals",
+    "testedUsers": [
+      {
+        "username": "arm_leader",
+        "name": "قائد هيئة التسليح",
+        "unit": "هيئة التسليح",
+        "unitCode": "ARMAMENT"
+      },
+      {
+        "username": "mmc_signals",
+        "name": "قائد إدارة الإشارة",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      }
+    ],
+    "units": [
+      "هيئة التسليح",
+      "إدارة الإشارة"
+    ],
+    "unit": "هيئة التسليح, إدارة الإشارة",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "cannot add another default workflow after deletion",
+    "description": "a leader cannot import a anthor workflow  if he imported it once and deleted it the icon remains imported",
+    "preconditions": "open as a leader in this case as mmc_signals or arm_leader",
+    "steps": "1-open tms\r\n2-login as mmc-signals\r\n3-navigate to workflows\r\n4-import the default workflow for the first time\r\n5-delete it\r\n6-try to import it again",
+    "expected": "the leader should be able to import the default work flow even after deletion",
+    "actual": "pressing \"create work flow\" then \"repair work flow \"  \r\nled to\r\n \"An error occurred while importing the default workflow.HTTP 500\"",
+    "priority": "High",
+    "severity": "Major",
+    "type": "Functional",
+    "module": "workflows",
+    "status": "Open",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "http500import.PNG",
+        "storedName": "BUG_7_mxhvumi1_1_http500import.PNG",
+        "url": "/uploads/BUG_7_mxhvumi1_1_http500import.PNG",
+        "size": 182399,
+        "type": "image/png"
+      },
+      {
+        "name": "importedEmptyWF.PNG",
+        "storedName": "BUG_7_mxhvumi1_2_importedEmptyWF.PNG",
+        "url": "/uploads/BUG_7_mxhvumi1_2_importedEmptyWF.PNG",
+        "size": 162268,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_8",
+    "user": "قائد إدارة الإشارة",
+    "username": "mmc_signals",
+    "testedUsers": [
+      {
+        "username": "mmc_signals",
+        "name": "قائد إدارة الإشارة",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      }
+    ],
+    "units": [
+      "إدارة الإشارة"
+    ],
+    "unit": "إدارة الإشارة",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "no visible units",
+    "description": "no visible units in the units section even tho there is 2 units created in the db  \r\n\r\n( المستودع و الورشه )",
+    "preconditions": "login as MMC-signals",
+    "steps": "1-open tms\r\n2-login as mcc-signals\r\n3-navigate to mangament/units",
+    "expected": "visible units which was created under this directory",
+    "actual": "no units were visible",
+    "priority": "Medium",
+    "severity": "Minor",
+    "type": "UI / Screen",
+    "module": "management\\units",
+    "status": "Open",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "noUnitVisible.PNG",
+        "storedName": "BUG_8_mxhw33w3_1_noUnitVisible.PNG",
+        "url": "/uploads/BUG_8_mxhw33w3_1_noUnitVisible.PNG",
+        "size": 120416,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_9",
+    "user": "قائد فرع التجميع",
+    "username": "signal_col_leader",
+    "testedUsers": [
+      {
+        "username": "signal_col_leader",
+        "name": "قائد فرع التجميع",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      }
+    ],
+    "units": [
+      "إدارة الإشارة"
+    ],
+    "unit": "إدارة الإشارة",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "budget Project forum let the user add another budget project",
+    "description": "the user could press and add the details of a new budget project even tho there is already a one created",
+    "preconditions": "login as signel-col-leader",
+    "steps": "1-open tms\r\n2-login as signel-col-leader\r\n3-navigate to Documents/budget project\r\n4-create a budget project if there is not one\r\n5-try to create a new one",
+    "expected": "the user can tfill the budget project forum but cannot press create a new budget project or atleast a warning pop up appears",
+    "actual": "the user is navgated to the already created budget project",
+    "priority": "Medium",
+    "severity": "Minor",
+    "type": "Functional",
+    "module": "Documents/budget project",
+    "status": "Open",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "Bp.PNG",
+        "storedName": "BUG_9_mxk5wg02_1_Bp.PNG",
+        "url": "/uploads/BUG_9_mxk5wg02_1_Bp.PNG",
+        "size": 157787,
+        "type": "image/png"
+      },
+      {
+        "name": "creationOfBudGetProject.PNG",
+        "storedName": "BUG_9_mxk5wg02_2_creationOfBudGetProject.PNG",
+        "url": "/uploads/BUG_9_mxk5wg02_2_creationOfBudGetProject.PNG",
+        "size": 162339,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_10",
+    "user": "Super, مستخدم قسم الشئون المالية, قائد هيئة الشئون المالية",
+    "username": "superadmin, fin_bud_user, mmc_fin",
+    "testedUsers": [
+      {
+        "username": "superadmin",
+        "name": "Super",
+        "unit": "Platform (no unit)",
+        "unitCode": ""
+      },
+      {
+        "username": "fin_bud_user",
+        "name": "مستخدم قسم الشئون المالية",
+        "unit": "هيئة الشئون المالية",
+        "unitCode": "FIN_AFFAIRS"
+      },
+      {
+        "username": "mmc_fin",
+        "name": "قائد هيئة الشئون المالية",
+        "unit": "هيئة الشئون المالية",
+        "unitCode": "FIN_AFFAIRS"
+      }
+    ],
+    "units": [
+      "Platform (no unit)",
+      "هيئة الشئون المالية"
+    ],
+    "unit": "Platform (no unit), هيئة الشئون المالية",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "adding and updating user buttons not working",
+    "description": "add and refresh buttons are not functional in the leaders view",
+    "preconditions": "login as superadmin or a leader",
+    "steps": "1-open tms\r\n2-login as superadmin\r\n3-navigate to mangement/users\r\n4-press on add and refresh button`",
+    "expected": "the admin can add or refresh  users by pressing the ADD or Refresh buttons or both of the buttons should be removed",
+    "actual": "neither of the button are functional the add button show an empty pop up forum",
+    "priority": "Medium",
+    "severity": "Minor",
+    "type": "Functional",
+    "module": "management\\users",
+    "status": "Open",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "addinguserButton.PNG",
+        "storedName": "BUG_10_mxk6i3t7_1_addinguserButton.PNG",
+        "url": "/uploads/BUG_10_mxk6i3t7_1_addinguserButton.PNG",
+        "size": 113440,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_11",
+    "user": "قائد إدارة الإشارة",
+    "username": "mmc_signals",
+    "testedUsers": [
+      {
+        "username": "mmc_signals",
+        "name": "قائد إدارة الإشارة",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      }
+    ],
+    "units": [
+      "إدارة الإشارة"
+    ],
+    "unit": "إدارة الإشارة",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "different languages",
+    "description": "the \"field name \" is different than the chosen language",
+    "preconditions": "login as mmc-signals",
+    "steps": "1-open tms\r\n2-login as mmc signals\r\n3-navigate to Workflow Management\r\n4- press Field Permission",
+    "expected": "all the text in the screen must be the same as the chosen language",
+    "actual": "the \"field name\" column is different than the chosen language when the env for example is arabic it becomes in english and vice versa",
+    "priority": "Low",
+    "severity": "Minor",
+    "type": "UI / Screen",
+    "module": "Workflow Management/Field Permissions",
+    "status": "Open",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "reveresd language.PNG",
+        "storedName": "BUG_11_mxkavoiu_1_reveresd_language.PNG",
+        "url": "/uploads/BUG_11_mxkavoiu_1_reveresd_language.PNG",
+        "size": 96539,
+        "type": "image/png"
+      },
+      {
+        "name": "revLan2.PNG",
+        "storedName": "BUG_11_mxkavoiu_2_revLan2.PNG",
+        "url": "/uploads/BUG_11_mxkavoiu_2_revLan2.PNG",
+        "size": 104696,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_12",
+    "user": "قائد هيئة الشئون المالية",
+    "username": "mmc_fin",
+    "testedUsers": [
+      {
+        "username": "mmc_fin",
+        "name": "قائد هيئة الشئون المالية",
+        "unit": "هيئة الشئون المالية",
+        "unitCode": "FIN_AFFAIRS"
+      }
+    ],
+    "units": [
+      "هيئة الشئون المالية"
+    ],
+    "unit": "هيئة الشئون المالية",
+    "testerUsername": "isaac_nady",
+    "testerName": "Isaac nady",
+    "title": "Bug_Title: Budget Items page sends unauthorized requests for user mmc_fin",
+    "description": "When user mmc_fin opens the Budget Items page and tries to change Configure each authority's default intake department for receiving separate budget projects, in armament or financial affairs, the browser shows a 401 Unauthorized error. The request to /api/v1/units/switchable fails. The request to /api/v1/onboarding/state also fails. API tests show that both requests work when a valid access token is sent. The problem is that the page sends the requests before the access token is ready.",
+    "preconditions": "The frontend is at http://192.168.40.169:88.\r\nThe backend is at http://192.168.40.169:89.\r\nThe user is logged in as mmc_fin.\r\nThe user is a Financial Affairs admin.\r\nThe user's unit is: هيئة الشئون المالية (FIN_AFFAIRS).\r\nThe user has permission to view budget items and switch units.",
+    "steps": "1- Log in as mmc_fin.\r\n2- Open http://192.168.40.169:88/workflow/budget-items.\r\n3- Refresh the page, or open the page from a direct link.\r\n4- try to Configure each authority's default intake department for receiving separate budget projects at the page bottom \r\n5- returns unauthorized page",
+    "expected": "change the department if the user is authorized",
+    "actual": "unauthorized",
+    "priority": "Low",
+    "severity": "Major",
+    "type": "Functional",
+    "module": "http://192.168.40.169:88/workflow/budget-items",
+    "status": "In Progress",
+    "createdBy": "Isaac nady",
+    "createdByUsername": "isaac_nady",
+    "photos": [
+      {
+        "name": "budget item.PNG",
+        "storedName": "BUG_12_mxkbwsdj_1_budget_item.PNG",
+        "url": "/uploads/BUG_12_mxkbwsdj_1_budget_item.PNG",
+        "size": 160966,
+        "type": "image/png"
+      },
+      {
+        "name": "unauth.PNG",
+        "storedName": "BUG_12_mxkc0nwa_3_unauth.PNG",
+        "url": "/uploads/BUG_12_mxkc0nwa_3_unauth.PNG",
+        "size": 200040,
+        "type": "image/png"
+      },
+      {
+        "name": "configure the reciept.PNG",
+        "storedName": "BUG_12_mxkc91an_3_configure_the_reciept.PNG",
+        "url": "/uploads/BUG_12_mxkc91an_3_configure_the_reciept.PNG",
+        "size": 21980,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_13",
+    "user": "قائد إدارة الإشارة",
+    "username": "mmc_signals",
+    "testedUsers": [
+      {
+        "username": "mmc_signals",
+        "name": "قائد إدارة الإشارة",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      }
+    ],
+    "units": [
+      "إدارة الإشارة"
+    ],
+    "unit": "إدارة الإشارة",
+    "testerUsername": "isaac_nady",
+    "testerName": "Isaac nady",
+    "title": "deleting published unretierd workflows",
+    "description": "the leader can delete the PUBLISHED ,UNRETIERD workflow from \"Unit Imported Templates History\"",
+    "preconditions": "login as mmc-signals",
+    "steps": "1-open tms\r\n2-login as mmc-signals\r\n3-navigate to Workflow Management/workflow\r\n4-create for example  Requirement Request (طلب احتياج) ,Budget Project (مشروع الموازنة) and the other workflows\r\n5-change the work flow to published and not retiered \r\n5-scroll down to \"Unit Imported Templates History\" \r\n6- press on preview & delete for active work flow then press delete",
+    "expected": "the workflow shouldnot be deleted  if it is not retired or being used",
+    "actual": "the workflow can be deleted after creating another new workflow",
+    "priority": "Critical",
+    "severity": "Major",
+    "type": "Functional",
+    "module": "Workflow Management/workflow",
+    "status": "Open",
+    "createdBy": "Isaac nady",
+    "createdByUsername": "isaac_nady",
+    "photos": [
+      {
+        "name": "after deletion.PNG",
+        "storedName": "BUG_13_mxkggjo0_1_after_deletion.PNG",
+        "url": "/uploads/BUG_13_mxkggjo0_1_after_deletion.PNG",
+        "size": 177618,
+        "type": "image/png"
+      },
+      {
+        "name": "DeletingPWf.PNG",
+        "storedName": "BUG_13_mxkggjo0_2_DeletingPWf.PNG",
+        "url": "/uploads/BUG_13_mxkggjo0_2_DeletingPWf.PNG",
+        "size": 163145,
+        "type": "image/png"
+      },
+      {
+        "name": "FP.PNG",
+        "storedName": "BUG_13_mxkggjo0_3_FP.PNG",
+        "url": "/uploads/BUG_13_mxkggjo0_3_FP.PNG",
+        "size": 210262,
+        "type": "image/png"
+      },
+      {
+        "name": "publishedWf.PNG",
+        "storedName": "BUG_13_mxkggjo0_4_publishedWf.PNG",
+        "url": "/uploads/BUG_13_mxkggjo0_4_publishedWf.PNG",
+        "size": 174799,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_14",
+    "user": "مستخدم مركبات الاشاره, فائد مركبات الاشاره",
+    "username": "signal_veh_user, signal_veh_leader",
+    "testedUsers": [
+      {
+        "username": "signal_veh_user",
+        "name": "مستخدم مركبات الاشاره",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "signal_veh_leader",
+        "name": "فائد مركبات الاشاره",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      }
+    ],
+    "units": [
+      "إدارة الإشارة"
+    ],
+    "unit": "إدارة الإشارة",
+    "testerUsername": "ahmadreda",
+    "testerName": "Ahmad",
+    "title": "Cannot Create Requirement Request for FY2027",
+    "description": "creating\" Requirement Request \"for FY2027- Financial Year 2027,\r\nthe returened  Error is : \" The current date falls outside the active registration period for this financial year\".",
+    "preconditions": "logged in as signal_veh_user or signal_veh_leader",
+    "steps": "1. Login in to Tender as  signal_veh_user or signal_veh_leader\r\n2. Click on \"المستندات والمعاملات\" From Sidebar Navigation\r\n3. Click on \"طلبات الاحتياج\"\r\n4. Click on \"طلب احتياج جديد\" button\r\n5. Fill the form and ensure you choose \"العام المالي\" to be \"FY2027- Financial Year 2027\"",
+    "expected": "The Requirement Request Created Successfully",
+    "actual": "The RequirementRequest cannot be created due to the error (The current date falls outside the active registration period for this financial year.)",
+    "priority": "High",
+    "severity": "Major",
+    "type": "Functional",
+    "module": "workflow => requirement-requests",
+    "status": "Open",
+    "createdBy": "Ahmad",
+    "createdByUsername": "ahmadreda",
+    "photos": [
+      {
+        "name": "bug.PNG",
+        "storedName": "BUG_14_mxkn3hzj_1_bug.PNG",
+        "url": "/uploads/BUG_14_mxkn3hzj_1_bug.PNG",
+        "size": 132755,
+        "type": "image/png"
+      },
+      {
+        "name": "finyear.PNG",
+        "storedName": "BUG_14_mxksmrqn_2_finyear.PNG",
+        "url": "/uploads/BUG_14_mxksmrqn_2_finyear.PNG",
+        "size": 90379,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_15",
+    "user": "مستخدم مستودع الاشارة, قائد مستودع الاشارة, مستخدم فرع التجميع, قائد فرع التجميع, قائد إدارة الإشارة",
+    "username": "signal_inv_user, signal_inv_leader, signal_col_user, signal_col_leader, mmc_signals",
+    "testedUsers": [
+      {
+        "username": "signal_inv_user",
+        "name": "مستخدم مستودع الاشارة",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "signal_inv_leader",
+        "name": "قائد مستودع الاشارة",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "signal_col_user",
+        "name": "مستخدم فرع التجميع",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "signal_col_leader",
+        "name": "قائد فرع التجميع",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "mmc_signals",
+        "name": "قائد إدارة الإشارة",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      }
+    ],
+    "units": [
+      "إدارة الإشارة"
+    ],
+    "unit": "إدارة الإشارة",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "budget project work flow wont proceed after returning it and cannot add an ew one or delete this one",
+    "description": "after the col leader refused the budget project the project and the complete \"requirement request \"become stuck and no user could make it proceed even after modifing it",
+    "preconditions": "login as col leader and create a complete draft",
+    "steps": "1-open tms\r\n2-login as signal-col-leader\r\n3-navigate to Documents/budget project\r\n4- refuse the budget project that have complete requirement request",
+    "expected": "after refusing the budget request from the signal-col-leader the budget request wont proceed in the work flow even after modifing the request",
+    "actual": "the budget project should be returened to the signal _col_user and modify it and after modification could ne sent again to the signal_col_leader",
+    "priority": "Critical",
+    "severity": "Blocker",
+    "type": "Functional",
+    "module": "Documents/budget project",
+    "status": "Open",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "budgetfailed 1.PNG",
+        "storedName": "BUG_15_mxko1y48_1_budgetfailed_1.PNG",
+        "url": "/uploads/BUG_15_mxko1y48_1_budgetfailed_1.PNG",
+        "size": 119003,
+        "type": "image/png"
+      },
+      {
+        "name": "budgetfailed 2.PNG",
+        "storedName": "BUG_15_mxko1y48_2_budgetfailed_2.PNG",
+        "url": "/uploads/BUG_15_mxko1y48_2_budgetfailed_2.PNG",
+        "size": 107154,
+        "type": "image/png"
+      },
+      {
+        "name": "budgetfailed 3.PNG",
+        "storedName": "BUG_15_mxko1y48_3_budgetfailed_3.PNG",
+        "url": "/uploads/BUG_15_mxko1y48_3_budgetfailed_3.PNG",
+        "size": 171806,
+        "type": "image/png"
+      },
+      {
+        "name": "budgetfailed 4.PNG",
+        "storedName": "BUG_15_mxko1y48_4_budgetfailed_4.PNG",
+        "url": "/uploads/BUG_15_mxko1y48_4_budgetfailed_4.PNG",
+        "size": 116083,
+        "type": "image/png"
+      },
+      {
+        "name": "budgetfailed 5.PNG",
+        "storedName": "BUG_15_mxko1y48_5_budgetfailed_5.PNG",
+        "url": "/uploads/BUG_15_mxko1y48_5_budgetfailed_5.PNG",
+        "size": 36050,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_16",
+    "user": "مستخدم قسم الشئون المالية, رئيس قسم الشئون المالية, مستخدم فرع التجميع, قائد فرع التجميع",
+    "username": "fin_bud_user, fin_bud_leader, signal_col_user, signal_col_leader",
+    "testedUsers": [
+      {
+        "username": "fin_bud_user",
+        "name": "مستخدم قسم الشئون المالية",
+        "unit": "هيئة الشئون المالية",
+        "unitCode": "FIN_AFFAIRS"
+      },
+      {
+        "username": "fin_bud_leader",
+        "name": "رئيس قسم الشئون المالية",
+        "unit": "هيئة الشئون المالية",
+        "unitCode": "FIN_AFFAIRS"
+      },
+      {
+        "username": "signal_col_user",
+        "name": "مستخدم فرع التجميع",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "signal_col_leader",
+        "name": "قائد فرع التجميع",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      }
+    ],
+    "units": [
+      "هيئة الشئون المالية",
+      "إدارة الإشارة"
+    ],
+    "unit": "هيئة الشئون المالية, إدارة الإشارة",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "special project is approved but appears under review and the run remains at 1",
+    "description": "the status of the specail projects appears \"under review\" even tho it is finished",
+    "preconditions": "login as any user how can create special projects like signal_col_user",
+    "steps": "1-open tms\r\n2- login as signal_col_user\r\n3-navigate to Documents/special projects\r\n4-create a new special project\r\n5-finish the work flow",
+    "expected": "the status should be finished not under review and the :#RUN\" should change based on the the workflow",
+    "actual": "the status shows that the project is not finished even tho it is and the :#RUN\" remains at 1",
+    "priority": "Low",
+    "severity": "Minor",
+    "type": "UI / Screen",
+    "module": "Documents/special projects",
+    "status": "Open",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "special pro 1.PNG",
+        "storedName": "BUG_16_mxkpeedo_1_special_pro_1.PNG",
+        "url": "/uploads/BUG_16_mxkpeedo_1_special_pro_1.PNG",
+        "size": 158530,
+        "type": "image/png"
+      },
+      {
+        "name": "special pro 2.PNG",
+        "storedName": "BUG_16_mxkpeedo_2_special_pro_2.PNG",
+        "url": "/uploads/BUG_16_mxkpeedo_2_special_pro_2.PNG",
+        "size": 129204,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_17",
+    "user": "Super, رئيس قسم الشئون المالية, مستخدم فرع التجميع, قائد فرع التجميع",
+    "username": "superadmin, fin_bud_leader, signal_col_user, signal_col_leader",
+    "testedUsers": [
+      {
+        "username": "superadmin",
+        "name": "Super",
+        "unit": "Platform (no unit)",
+        "unitCode": ""
+      },
+      {
+        "username": "fin_bud_leader",
+        "name": "رئيس قسم الشئون المالية",
+        "unit": "هيئة الشئون المالية",
+        "unitCode": "FIN_AFFAIRS"
+      },
+      {
+        "username": "signal_col_user",
+        "name": "مستخدم فرع التجميع",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "signal_col_leader",
+        "name": "قائد فرع التجميع",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      }
+    ],
+    "units": [
+      "Platform (no unit)",
+      "هيئة الشئون المالية",
+      "إدارة الإشارة"
+    ],
+    "unit": "Platform (no unit), هيئة الشئون المالية, إدارة الإشارة",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "special project cannot be completed without the superadmin",
+    "description": "the workflow of special project is not complete as there is no user is able to approve the request but the superAdmin",
+    "preconditions": "login as signal_col_user",
+    "steps": "1-open tms\r\n2- login as signal_col_user\r\n3-navigate to Documents/special projects \r\n4- create new special project\r\n5-follow the work flow tell you reach \"Dispatch to Armament\"",
+    "expected": "the arm_leader should be able to approve it or any other leader like fin-affairs-leader",
+    "actual": "no user was able to abrove the request other than the SupeAdmin",
+    "priority": "Medium",
+    "severity": "Major",
+    "type": "Functional",
+    "module": "Documents/special projects",
+    "status": "Open",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "special pro new 1.PNG",
+        "storedName": "BUG_17_mxkr05k9_1_special_pro_new_1.PNG",
+        "url": "/uploads/BUG_17_mxkr05k9_1_special_pro_new_1.PNG",
+        "size": 143942,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_18",
+    "user": "MMC قائد مركز التأمين الفنى",
+    "username": "mmc_leader",
+    "testedUsers": [
+      {
+        "username": "mmc_leader",
+        "name": "MMC قائد مركز التأمين الفنى",
+        "unit": "إدارة نظم المعلومات",
+        "unitCode": "ISDC"
+      }
+    ],
+    "units": [
+      "إدارة نظم المعلومات"
+    ],
+    "unit": "إدارة نظم المعلومات",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "trying to delete any workflow from the unit mangament shows pop up with undefined values",
+    "description": "trying to delete any workflow from the unit mangament shows pop up with undefined values",
+    "preconditions": "login as mmc-signals",
+    "steps": "1-open tms\r\n2-login as mmc-signals\r\n3-navigate to Workflow Management/workflows\r\n4-scroll down Unit Imported Templates History\r\n5-press on Preview & Remove",
+    "expected": "the number of the workflows and the active users should appear",
+    "actual": "\"undefiened\" users appeared and empty slots for the other categories",
+    "priority": "Low",
+    "severity": "Minor",
+    "type": "UI / Screen",
+    "module": "Workflow Management/workflows",
+    "status": "Open",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "undefiened.PNG",
+        "storedName": "BUG_18_mxkr8vr0_1_undefiened.PNG",
+        "url": "/uploads/BUG_18_mxkr8vr0_1_undefiened.PNG",
+        "size": 32680,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_19",
+    "user": "مستخدم مركبات الاشاره, فائد مركبات الاشاره, مستخدم ورشة الاشارة, مستخدم مستودع الاشارة, قائد مستودع الاشارة",
+    "username": "signal_veh_user, signal_veh_leader, unit_user, signal_inv_user, signal_inv_leader",
+    "testedUsers": [
+      {
+        "username": "signal_veh_user",
+        "name": "مستخدم مركبات الاشاره",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "signal_veh_leader",
+        "name": "فائد مركبات الاشاره",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "unit_user",
+        "name": "مستخدم ورشة الاشارة",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "signal_inv_user",
+        "name": "مستخدم مستودع الاشارة",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "signal_inv_leader",
+        "name": "قائد مستودع الاشارة",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      }
+    ],
+    "units": [
+      "إدارة الإشارة"
+    ],
+    "unit": "إدارة الإشارة",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "users can upload irrevelvant items in the upload secction",
+    "description": "the users can upload wrong extintions in the upload section in Request Attachments & Documents",
+    "preconditions": "login as signal_inv_user",
+    "steps": "1-open tms\r\n2-login as signal_inv_user\r\n3-navigate to  requirments request/Request Attachments & Documents\r\n4-press on drag and drop and upload wrong extiniton file",
+    "expected": "the chosen item must be a .pdf , .word or any word document only",
+    "actual": "it accepts any item and could be uplaoded wit extinition like .tar.gz",
+    "priority": "Medium",
+    "severity": "Major",
+    "type": "Data",
+    "module": "requirments request/Request Attachments & Documents",
+    "status": "Open",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "irrelevant obj.PNG",
+        "storedName": "BUG_19_mxkrk68d_1_irrelevant_obj.PNG",
+        "url": "/uploads/BUG_19_mxkrk68d_1_irrelevant_obj.PNG",
+        "size": 187149,
+        "type": "image/png"
+      },
+      {
+        "name": "uploading wrong type files.PNG",
+        "storedName": "BUG_19_mxkrk68d_2_uploading_wrong_type_files.PNG",
+        "url": "/uploads/BUG_19_mxkrk68d_2_uploading_wrong_type_files.PNG",
+        "size": 75275,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_20",
+    "user": "مستخدم استطلاع الاشارع, قائد الاستطلاع الاشاره, مستخدم فرع التسعير, قائد فرع التسعير, مستخدم فرع التجميع, قائد فرع التجميع",
+    "username": "signal_sco_user, signal_sco_leader, signal_price_user, signal_price_leader, signal_col_user, signal_col_leader",
+    "testedUsers": [
+      {
+        "username": "signal_sco_user",
+        "name": "مستخدم استطلاع الاشارع",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "signal_sco_leader",
+        "name": "قائد الاستطلاع الاشاره",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "signal_price_user",
+        "name": "مستخدم فرع التسعير",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "signal_price_leader",
+        "name": "قائد فرع التسعير",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "signal_col_user",
+        "name": "مستخدم فرع التجميع",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "signal_col_leader",
+        "name": "قائد فرع التجميع",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      }
+    ],
+    "units": [
+      "إدارة الإشارة"
+    ],
+    "unit": "إدارة الإشارة",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "finished a complete requirments request withoout any clause",
+    "description": "the user finished a full default requirments request without any clauses",
+    "preconditions": "login as signal_sco_user",
+    "steps": "1-open tms\r\n2-login as signal_sco_user\r\n3-navigate to Documents/ requirments request\r\n4- create a requirments request draft without adding any clauses",
+    "expected": "the user should not be able to start the request without any clauses or atleast the middle the request gives a warning for a missing clausus",
+    "actual": "the user completed a full default requirments request without any clauses",
+    "priority": "Critical",
+    "severity": "Minor",
+    "type": "Functional",
+    "module": "Documents/ requirments request",
+    "status": "Open",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "no bnd 1.PNG",
+        "storedName": "BUG_20_mxksfxjb_1_no_bnd_1.PNG",
+        "url": "/uploads/BUG_20_mxksfxjb_1_no_bnd_1.PNG",
+        "size": 135978,
+        "type": "image/png"
+      },
+      {
+        "name": "no bnd 2.PNG",
+        "storedName": "BUG_20_mxksfxjb_2_no_bnd_2.PNG",
+        "url": "/uploads/BUG_20_mxksfxjb_2_no_bnd_2.PNG",
+        "size": 179251,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_21",
+    "user": "MMC قائد مركز التأمين الفنى",
+    "username": "mmc_leader",
+    "testedUsers": [
+      {
+        "username": "mmc_leader",
+        "name": "MMC قائد مركز التأمين الفنى",
+        "unit": "إدارة نظم المعلومات",
+        "unitCode": "ISDC"
+      }
+    ],
+    "units": [
+      "إدارة نظم المعلومات"
+    ],
+    "unit": "إدارة نظم المعلومات",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "no  Acting Department: appears in step detail",
+    "description": "no  Acting Department: appears in step detail",
+    "preconditions": "login as mmc-signals",
+    "steps": "1-open tms\r\n2-login as mmc-signals\r\n3-navigate to Workflow Management/Workflow Diagram\r\n4- choose any digrams and press on any box",
+    "expected": "alll the details in the diagram must appears",
+    "actual": "the\" Acting Department\" is missing",
+    "priority": "Low",
+    "severity": "Minor",
+    "type": "UI / Screen",
+    "module": "Workflow Management/Workflow Diagram",
+    "status": "Fixed",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "SECTION 1.PNG",
+        "storedName": "BUG_21_mxktap3a_1_SECTION_1.PNG",
+        "url": "/uploads/BUG_21_mxktap3a_1_SECTION_1.PNG",
+        "size": 148846,
+        "type": "image/png"
+      },
+      {
+        "name": "SECTION 2.PNG",
+        "storedName": "BUG_21_mxktap3a_2_SECTION_2.PNG",
+        "url": "/uploads/BUG_21_mxktap3a_2_SECTION_2.PNG",
+        "size": 137863,
+        "type": "image/png"
+      },
+      {
+        "name": "SECTION 3.PNG",
+        "storedName": "BUG_21_mxktap3a_3_SECTION_3.PNG",
+        "url": "/uploads/BUG_21_mxktap3a_3_SECTION_3.PNG",
+        "size": 155983,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_22",
+    "user": "Super",
+    "username": "superadmin",
+    "testedUsers": [
+      {
+        "username": "superadmin",
+        "name": "Super",
+        "unit": "Platform (no unit)",
+        "unitCode": ""
+      }
+    ],
+    "units": [
+      "Platform (no unit)"
+    ],
+    "unit": "Platform (no unit)",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "cannot delete any user from history",
+    "description": "the super admin cannot delete any user from history",
+    "preconditions": "login as super user",
+    "steps": "1-open tms\r\n2-login as super admin\r\n3-navigate to System Settings/Recycle bin\r\n4-press delete",
+    "expected": "the chosen user should be deleted",
+    "actual": "the button is not responding",
+    "priority": "Low",
+    "severity": "Minor",
+    "type": "Functional",
+    "module": "System Settings/Recycle bin",
+    "status": "Open",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "cannot delete history.PNG",
+        "storedName": "BUG_22_mxlkzn7b_1_cannot_delete_history.PNG",
+        "url": "/uploads/BUG_22_mxlkzn7b_1_cannot_delete_history.PNG",
+        "size": 100572,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_23",
+    "user": "قائد إدارة الإشارة",
+    "username": "mmc_signals",
+    "testedUsers": [
+      {
+        "username": "mmc_signals",
+        "name": "قائد إدارة الإشارة",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      }
+    ],
+    "units": [
+      "إدارة الإشارة"
+    ],
+    "unit": "إدارة الإشارة",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "status management in workflow is not working",
+    "description": "the status button is not working in workflows",
+    "preconditions": "login as mmc signals",
+    "steps": "1-open tms\r\n2-login as mmc-signals\r\n3-navigate to workflow/workflows\r\n4-press on status management",
+    "expected": "the button should navigate the user to the status management view",
+    "actual": "the button do nothing",
+    "priority": "Low",
+    "severity": "Minor",
+    "type": "Functional",
+    "module": "Workflow/workflows",
+    "status": "Open",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "cantPubOrRePub.PNG",
+        "storedName": "BUG_23_mxllarhg_1_cantPubOrRePub.PNG",
+        "url": "/uploads/BUG_23_mxllarhg_1_cantPubOrRePub.PNG",
+        "size": 175741,
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "bugId": "BUG_24",
+    "user": "مستخدم ورشة الاشارة, مستخدم فرع التسعير",
+    "username": "unit_user, signal_price_user",
+    "testedUsers": [
+      {
+        "username": "unit_user",
+        "name": "مستخدم ورشة الاشارة",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      },
+      {
+        "username": "signal_price_user",
+        "name": "مستخدم فرع التسعير",
+        "unit": "إدارة الإشارة",
+        "unitCode": "SIGNALS"
+      }
+    ],
+    "units": [
+      "إدارة الإشارة"
+    ],
+    "unit": "إدارة الإشارة",
+    "testerUsername": "dev11",
+    "testerName": "mario",
+    "title": "V2 band history in Reallocation Requests",
+    "description": "when pressing band history as a normal user an authorization page appear",
+    "preconditions": "login as unit-user or any noraml user",
+    "steps": "1-open tms\r\n2-login as unit-user\r\n3-navigate to Documents/Reallocation Requests/band history\r\n4-access denied page appears\r\n5-press go back",
+    "expected": "When the user clicks on Band History:\r\n- If the user is authorized, the Band History page should open successfully without displaying the Access Denied page.\r\n- If the user is not authorized, the user should remain on the appropriate page and should not be able to access Band History.\r\n- When clicking Go Back on the Access Denied page, the user should not be redirected to Band History.",
+    "actual": "When the user clicks on Band History, the system redirects them to the Access Denied page. After clicking Go Back, the system redirects the user to the Band History page, even though the user is not authorized to access it.",
+    "priority": "Low",
+    "severity": "Minor",
+    "type": "Functional",
+    "module": "Documents/Reallocation Requests/band history",
+    "status": "Open",
+    "createdBy": "mario",
+    "createdByUsername": "dev11",
+    "photos": [
+      {
+        "name": "AD1.PNG",
+        "storedName": "BUG_24_mxn09hsv_1_AD1.PNG",
+        "url": "/uploads/BUG_24_mxn09hsv_1_AD1.PNG",
+        "size": 225430,
+        "type": "image/png"
+      },
+      {
+        "name": "AD2.PNG",
+        "storedName": "BUG_24_mxn09hsv_2_AD2.PNG",
+        "url": "/uploads/BUG_24_mxn09hsv_2_AD2.PNG",
+        "size": 104357,
+        "type": "image/png"
+      }
+    ]
   }
 ]

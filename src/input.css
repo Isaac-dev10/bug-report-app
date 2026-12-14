@@ -1,0 +1,194 @@
+@import "tailwindcss" source(none);
+@source "../public";
+@plugin "daisyui" {
+  themes: corporate --default, corporate;
+}
+
+/* Small sizes so the page fits a normal screen. */
+html {
+  font-size: 14px;
+  /* Keep anchored headings clear of the sticky header. */
+  scroll-padding-top: 5.5rem;
+}
+
+/* A hidden element stays hidden even if its class sets a display value. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  background: #f3f5f8;
+}
+
+/* ---- Top header bar ---- */
+/* Wraps to a second row on small screens. No shadow, so no stray line. */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding: 8px 16px;
+  min-height: 48px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: none;
+  border: 0;
+}
+@media (min-width: 640px) {
+  .app-header {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+.app-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 6px;
+  margin-left: auto;
+  max-width: 100%;
+}
+.app-header .btn {
+  flex: 0 0 auto;
+}
+
+/* Grid and flex children must be allowed to shrink.
+   Long option text in a select must not widen a card. */
+#appMain > *,
+#bugMain > *,
+.card,
+.card-body,
+.grid > *,
+.fieldset {
+  min-width: 0;
+}
+input,
+select,
+textarea,
+.file-input {
+  min-width: 0;
+  max-width: 100%;
+}
+form {
+  min-width: 0;
+}
+/* A fieldset holds one column of fields and never grows past its card. */
+.fieldset {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---- Filter bar ---- */
+/* Clear space below the header, so nothing clips at the top. */
+.filters-bar {
+  margin-top: 10px;
+  padding-top: 4px;
+}
+
+/* ---- Bug cards ---- */
+/* Each card keeps its own height in the grid row. */
+.bug-card {
+  align-self: start;
+  height: auto;
+  overflow: hidden;
+}
+.bug-card-figure {
+  height: 8rem;
+  overflow: hidden;
+}
+/* Keep the action buttons inside the card border with space below them. */
+.bug-card .card-body {
+  padding: 12px 12px 10px;
+}
+.bug-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* ---- Expanded fields: one label and one value per row ---- */
+.bug-fields {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  column-gap: 12px;
+  row-gap: 4px;
+  align-content: start;
+  align-items: start;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-base-300, #d9e0e8);
+  font-size: 12px;
+}
+.bug-fields dt {
+  font-weight: 700;
+  color: var(--color-base-content, #17202b);
+  opacity: 0.7;
+  text-align: left;
+  padding-top: 1px;
+}
+.bug-fields dd {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .bug-fields {
+    grid-template-columns: 96px 1fr;
+    column-gap: 8px;
+  }
+}
+
+/* ---- Bug detail page ---- */
+.bug-detail dl {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  column-gap: 16px;
+  row-gap: 8px;
+  align-content: start;
+  align-items: start;
+}
+.bug-detail dt {
+  font-weight: 700;
+  opacity: 0.7;
+  padding-top: 1px;
+}
+.bug-detail dd {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .bug-detail dl {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Users you tested picker ---- */
+/* A small scroll list. Tick one or more users. The unit is shown, not edited. */
+.tested-users {
+  display: grid;
+  gap: 2px;
+  max-height: 9.5rem;
+  overflow-y: auto;
+  border: 1px solid var(--color-base-300, #d9e0e8);
+  border-radius: 8px;
+  padding: 4px;
+  background: var(--color-base-100, #fff);
+}
+.tested-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  min-width: 0;
+}
+.tested-user:hover {
+  background: var(--color-base-200, #eef1f5);
+}

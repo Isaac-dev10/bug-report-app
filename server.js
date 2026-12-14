@@ -226,20 +226,25 @@ function savePhotos(bugId, photos, startIndex) {
   return saved;
 }
 function bugFieldsFrom(fields, user) {
-  // Tester picks the tested user from the website list (testedUsername).
-  // Server checks it against the website list. Unit always comes from that list.
-  // If no tested user is picked, fall back to the logged-in account.
-  const pickedUsername = String(fields.testedUsername || '').trim().toLowerCase();
-  const picked = pickedUsername ? directoryUser(pickedUsername) : null;
-  const owner = picked
-    ? { name: picked.name, username: picked.username, unit: picked.unit }
-    : (user ? { name: user.name, username: user.username, unit: accountUnit(user) } : null);
-  const unitFromForm = String(fields.unit || '').trim();
-  const unitOk = owner && directoryCache.units.some((u) => u.name === unitFromForm);
+  // Tester picks one or more users from the website list (testedUsernames, comma separated).
+  // Server checks each user against the website list. Each user unit comes from that list.
+  // The tester cannot edit the unit. The unit is written to the data file with the bug.
+  // If no user is picked, fall back to the logged-in account.
+  const csv = fields.testedUsernames || fields.testedUsername || '';
+  const usernames = [...new Set(String(csv).split(',').map((s) => s.trim().toLowerCase()).filter(Boolean))];
+  const testedUsers = usernames.map((name) => directoryUser(name)).filter(Boolean)
+    .map((p) => ({ username: p.username, name: p.name, unit: p.unit, unitCode: p.unitCode || '' }));
+  if (!testedUsers.length && user) {
+    const found = directoryUser(user.username);
+    testedUsers.push({ username: user.username, name: user.name, unit: accountUnit(user), unitCode: found ? (found.unitCode || '') : '' });
+  }
+  const units = [...new Set(testedUsers.map((u) => u.unit).filter(Boolean))];
   return {
-    user: owner ? owner.name : '',
-    username: owner ? owner.username : '',
-    unit: owner ? (unitOk ? unitFromForm : owner.unit) : (unitFromForm || 'Platform (no unit)'),
+    user: testedUsers.map((u) => u.name).join(', '),
+    username: testedUsers.map((u) => u.username).join(', '),
+    testedUsers,
+    units,
+    unit: units.join(', ') || 'Platform (no unit)',
     testerUsername: user ? user.username : '',
     testerName: user ? user.name : '',
     title: (fields.title || '').trim(),
@@ -397,6 +402,15 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 201, bug);
     }
 
+    // ---- API: one bug ----
+    const oneMatch = pathname.match(/^\/api\/bugs\/([^/]+)$/);
+    if (oneMatch && req.method === 'GET') {
+      const bugId = decodeURIComponent(oneMatch[1]);
+      const bug = readBugs().find((b) => b.bugId === bugId);
+      if (!bug) return sendJson(res, 404, { error: 'Bug not found.' });
+      return sendJson(res, 200, bug);
+    }
+
     // ---- API: update status ----
     const statusMatch = pathname.match(/^\/api\/bugs\/([^/]+)\/status$/);
     if (statusMatch && req.method === 'POST') {
@@ -411,14 +425,13 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, bug);
     }
 
-    // ---- API: edit own bug ----
+    // ---- API: edit bug (any logged-in user can edit; original tester is kept) ----
     const editMatch = pathname.match(/^\/api\/bugs\/([^/]+)$/);
     if (editMatch && req.method === 'PUT') {
       const bugId = decodeURIComponent(editMatch[1]);
       const bugs = readBugs();
       const bug = bugs.find((b) => b.bugId === bugId);
       if (!bug) return sendJson(res, 404, { error: 'Bug not found.' });
-      if (!isMine(bug, user)) return sendJson(res, 403, { error: 'You can edit only your own bugs.' });
       const parsed = await parseMultipart(req, res);
       if (!parsed) return;
       const { fields, photos } = parsed;
@@ -458,8 +471,8 @@ const server = http.createServer(async (req, res) => {
       if (f('type')) bugs = bugs.filter((b) => b.type === f('type'));
       if (f('status')) bugs = bugs.filter((b) => b.status === f('status'));
       if (f('q')) { const q = f('q').toLowerCase(); bugs = bugs.filter((b) => [b.bugId, b.title, b.description, b.module, b.type, b.user || b.createdBy, b.unit].join(' ').toLowerCase().includes(q)); }
-      if (f('user')) bugs = bugs.filter((b) => (b.user || b.createdBy || '') === f('user'));
-      if (f('unit')) bugs = bugs.filter((b) => (b.unit || '') === f('unit'));
+      if (f('user')) bugs = bugs.filter((b) => (b.testedUsers || []).some((u) => u.name === f('user')) || (b.user || b.createdBy || '') === f('user'));
+      if (f('unit')) bugs = bugs.filter((b) => (b.units || []).includes(f('unit')) || (b.testedUsers || []).some((u) => u.unit === f('unit')) || (b.unit || '') === f('unit'));
       res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="Bug_Report.csv"' });
       return res.end('\ufeff' + buildCsv(bugs));
     }

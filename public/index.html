@@ -6,171 +6,241 @@
 <title>Tender Management System — Bug Report</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header>
-  <div>
-    <h1>Tender Management System</h1>
-    <p>Bug Report Form</p>
+<body class="bg-base-200 text-base-content">
+<header class="app-header bg-primary text-primary-content">
+  <div class="flex-1 min-w-0 leading-tight">
+    <div class="text-sm font-bold">Tender Management System</div>
+    <div class="text-xs opacity-80">Bug Report Form</div>
   </div>
-  <div class="head-actions">
-    <span id="userBadge" class="user-badge" hidden></span>
-    <button id="logoutBtn" type="button" class="button secondary" hidden>Log out</button>
-    <a id="exportLink" class="button secondary" href="/api/export.csv">Download CSV (Bug_Report.csv)</a>
-    <button id="refreshBtn" type="button" class="button secondary" hidden>Refresh list</button>
-    <a id="directoryBtn" class="button secondary" href="/users.html" hidden>Users &amp; Units page</a>
-  </div>
+  <nav class="app-header-actions">
+    <span id="userBadge" class="badge text-primary-content bg-white/15 rounded-full px-2.5 py-1 text-xs font-semibold" hidden></span>
+    <button id="logoutBtn" type="button" class="btn btn-ghost btn-xs text-primary-content" hidden>Log out</button>
+    <a id="exportLink" class="btn btn-ghost btn-xs text-primary-content" href="/api/export.csv">Download CSV (Bug_Report.csv)</a>
+    <button id="refreshBtn" type="button" class="btn btn-ghost btn-xs text-primary-content" hidden>Refresh list</button>
+    <a id="directoryBtn" class="btn btn-ghost btn-xs text-primary-content" href="/users.html" hidden>Users &amp; Units page</a>
+  </nav>
 </header>
 
 <!-- Login screen: shown until the user logs in. Name is asked once, at registration. -->
-<section id="authScreen" class="auth-wrap">
-  <div class="card auth-card">
-    <h2 id="authTitle">Log in</h2>
-    <p class="hint">First time here? Choose “Create account”, write your name once, and choose a username and password. After that, log in with your username and password. Your name is remembered for 30 days.</p>
-    <div class="tabs" role="tablist">
-      <button id="loginTab" type="button" class="tab active">Log in</button>
-      <button id="registerTab" type="button" class="tab">Create account</button>
+<section id="authScreen" class="mx-auto w-full max-w-sm px-3 py-5">
+  <div class="card bg-base-100 shadow-sm">
+    <div class="card-body p-4">
+      <h2 id="authTitle" class="card-title text-base">Log in</h2>
+      <p class="text-xs text-base-content/60">First time here? Choose “Create account”, write your name once, and choose a username and password. After that, log in with your username and password. Your name is remembered for 30 days.</p>
+      <div role="tablist" class="tabs tabs-box bg-base-200 p-1 mt-2">
+        <button id="loginTab" type="button" role="tab" class="tab h-8 text-xs font-semibold tab-active">Log in</button>
+        <button id="registerTab" type="button" role="tab" class="tab h-8 text-xs font-semibold">Create account</button>
+      </div>
+
+      <form id="loginForm" class="mt-2">
+        <fieldset class="fieldset p-0">
+          <legend class="fieldset-legend py-1 text-xs">Username</legend>
+          <input name="username" required autocomplete="username" placeholder="Your username" class="input input-sm w-full">
+        </fieldset>
+        <fieldset class="fieldset p-0">
+          <legend class="fieldset-legend py-1 text-xs">Password</legend>
+          <input name="password" type="password" required autocomplete="current-password" placeholder="Your password" class="input input-sm w-full">
+        </fieldset>
+        <p class="text-error text-xs min-h-4 mt-1" role="alert" data-auth-error></p>
+        <button type="submit" class="btn btn-primary btn-sm w-full mt-1">Log in</button>
+      </form>
+
+      <form id="registerForm" class="mt-2" hidden>
+        <fieldset class="fieldset p-0">
+          <legend class="fieldset-legend py-1 text-xs">Your name</legend>
+          <input name="name" required maxlength="80" autocomplete="name" placeholder="Example: Sara Ahmed" class="input input-sm w-full">
+        </fieldset>
+        <fieldset class="fieldset p-0">
+          <legend class="fieldset-legend py-1 text-xs">Username</legend>
+          <input name="username" required autocomplete="username" placeholder="3 to 30 letters or numbers" class="input input-sm w-full">
+        </fieldset>
+        <fieldset class="fieldset p-0">
+          <legend class="fieldset-legend py-1 text-xs">Password</legend>
+          <input name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 signs" class="input input-sm w-full">
+        </fieldset>
+        <fieldset class="fieldset p-0">
+          <legend class="fieldset-legend py-1 text-xs">Password again</legend>
+          <input name="password2" type="password" required autocomplete="new-password" placeholder="Write the password again" class="input input-sm w-full">
+        </fieldset>
+        <p class="text-error text-xs min-h-4 mt-1" role="alert" data-auth-error></p>
+        <button type="submit" class="btn btn-primary btn-sm w-full mt-1">Create account</button>
+      </form>
     </div>
-
-    <form id="loginForm">
-      <label>Username<input name="username" required autocomplete="username" placeholder="Your username"></label>
-      <label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Your password"></label>
-      <p class="error" role="alert" data-auth-error></p>
-      <button type="submit" class="button primary wide">Log in</button>
-    </form>
-
-    <form id="registerForm" hidden>
-      <label>Your name<input name="name" required maxlength="80" autocomplete="name" placeholder="Example: Sara Ahmed"></label>
-      <label>Username<input name="username" required autocomplete="username" placeholder="3 to 30 letters or numbers"></label>
-      <label>Password<input name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 signs"></label>
-      <label>Password again<input name="password2" type="password" required autocomplete="new-password" placeholder="Write the password again"></label>
-      <p class="error" role="alert" data-auth-error></p>
-      <button type="submit" class="button primary wide">Create account</button>
-    </form>
   </div>
 </section>
 
-<main id="appMain" hidden>
-  <section class="card">
-    <div class="list-head">
-      <h2 id="formTitle">New bug report</h2>
-      <button id="cancelEditBtn" type="button" class="button secondary small" hidden>Cancel edit</button>
+<main id="appMain" class="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-6 grid gap-3" hidden>
+  <section class="card bg-base-100 shadow-sm">
+    <div class="card-body p-3">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <h2 id="formTitle" class="card-title text-sm">New bug report</h2>
+        <button id="cancelEditBtn" type="button" class="btn btn-ghost btn-xs" hidden>Cancel edit</button>
+      </div>
+      <p class="text-xs text-base-content/60">Fields follow your template: BUG_ID, Bug_Title, Description, Preconditions, Steps To Reproduce, Expected Results, Actual Results, Priority, Severity, Type, Attachment. Your draft saves by itself on this device, so you do not lose it if the page closes.</p>
+      <form id="bugForm">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-2.5">
+          <fieldset class="fieldset p-0">
+            <legend class="fieldset-legend py-1 text-xs">Bug title *</legend>
+            <input name="title" required maxlength="200" placeholder="Example: Bid button shows error after deadline" class="input input-sm w-full">
+          </fieldset>
+          <fieldset class="fieldset p-0">
+            <legend class="fieldset-legend py-1 text-xs">Users you tested *</legend>
+            <input type="hidden" id="testedUsernames" name="testedUsernames">
+            <input id="testedUserSearch" type="search" placeholder="Find a user..." class="input input-sm w-full">
+            <div id="testedUserList" class="tested-users mt-1.5" role="group" aria-label="Users you tested"></div>
+            <p id="testedUnits" class="text-xs text-base-content/60 mt-1">Pick at least one user. The unit comes from the website list.</p>
+            <p class="text-xs text-base-content/60 mt-1 whitespace-normal">Pick one or more users. The unit of each user comes from the website list and cannot be changed. <button id="refreshUsersBtn" type="button" class="btn btn-ghost btn-xs px-1 h-6 min-h-6">Refresh users</button></p>
+          </fieldset>
+          <fieldset class="fieldset p-0">
+            <legend class="fieldset-legend py-1 text-xs">Module / Screen</legend>
+            <input name="module" maxlength="80" placeholder="Example: Tenders / Bids / Evaluation" class="input input-sm w-full">
+          </fieldset>
+          <fieldset class="fieldset p-0">
+            <legend class="fieldset-legend py-1 text-xs">Type</legend>
+            <select name="type" class="select select-sm w-full">
+              <option>Functional</option><option>UI / Screen</option><option>Permission</option>
+              <option>Security</option><option>Data</option><option>Performance</option>
+              <option>Report / Export</option><option>Document Upload</option><option>Notification</option><option>Other</option>
+            </select>
+          </fieldset>
+          <fieldset class="fieldset p-0">
+            <legend class="fieldset-legend py-1 text-xs">Priority</legend>
+            <select name="priority" class="select select-sm w-full"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select>
+          </fieldset>
+          <fieldset class="fieldset p-0">
+            <legend class="fieldset-legend py-1 text-xs">Severity</legend>
+            <select name="severity" class="select select-sm w-full"><option>Minor</option><option selected>Major</option><option>Blocker</option></select>
+          </fieldset>
+          <fieldset class="fieldset p-0">
+            <legend class="fieldset-legend py-1 text-xs">Status</legend>
+            <select name="status" class="select select-sm w-full"><option>Open</option><option>In Progress</option><option>Fixed</option><option>Closed</option><option>Reopened</option></select>
+          </fieldset>
+        </div>
+
+        <fieldset class="fieldset p-0">
+          <legend class="fieldset-legend py-1 text-xs">Description *</legend>
+          <textarea name="description" required rows="3" placeholder="Write a short description of the problem." class="textarea textarea-sm w-full"></textarea>
+        </fieldset>
+        <fieldset class="fieldset p-0">
+          <legend class="fieldset-legend py-1 text-xs">Preconditions</legend>
+          <textarea name="preconditions" rows="2" placeholder="What must be true before you start? Example: User is logged in as Bidder. Tender T-100 is open." class="textarea textarea-sm w-full"></textarea>
+        </fieldset>
+        <fieldset class="fieldset p-0">
+          <legend class="fieldset-legend py-1 text-xs">Steps to reproduce</legend>
+          <textarea name="steps" rows="4" placeholder="1. Open Tenders.&#10;2. Click a tender.&#10;3. Click Submit Bid." class="textarea textarea-sm w-full"></textarea>
+        </fieldset>
+        <div class="grid sm:grid-cols-2 gap-x-2.5">
+          <fieldset class="fieldset p-0">
+            <legend class="fieldset-legend py-1 text-xs">Expected results</legend>
+            <textarea name="expected" rows="3" placeholder="What must happen?" class="textarea textarea-sm w-full"></textarea>
+          </fieldset>
+          <fieldset class="fieldset p-0">
+            <legend class="fieldset-legend py-1 text-xs">Actual results</legend>
+            <textarea name="actual" rows="3" placeholder="What happens now?" class="textarea textarea-sm w-full"></textarea>
+          </fieldset>
+        </div>
+
+        <div id="existingPhotos" hidden>
+          <p class="text-xs text-base-content/60 mb-1.5">Photos now on this bug. Tick a photo to remove it when you save.</p>
+          <div id="existingList" class="flex gap-2 flex-wrap"></div>
+        </div>
+
+        <fieldset class="fieldset p-0">
+          <legend class="fieldset-legend py-1 text-xs">Photos / screenshots</legend>
+          <p class="text-xs text-base-content/60 mt-1 whitespace-normal">You can add up to 5 photos in total. Max 10 MB for one photo. On a phone, use the camera.</p>
+          <input id="photoInput" type="file" name="photos" accept="image/png,image/jpeg,image/gif,image/webp" multiple class="file-input file-input-sm w-full">
+        </fieldset>
+        <div id="preview" class="flex gap-1.5 flex-wrap mt-1.5"></div>
+        <p id="formError" class="text-error text-xs min-h-4 mt-1" role="alert"></p>
+        <p id="formOk" class="text-success text-xs min-h-4" role="status"></p>
+        <button id="submitBtn" type="submit" class="btn btn-primary btn-sm">Submit bug report</button>
+      </form>
     </div>
-    <p class="hint">Fields follow your template: BUG_ID, Bug_Title, Description, Preconditions, Steps To Reproduce, Expected Results, Actual Results, Priority, Severity, Type, Attachment. Your draft saves by itself on this device, so you do not lose it if the page closes.</p>
-    <form id="bugForm">
-      <div class="grid">
-        <label>Bug title *<input name="title" required maxlength="200" placeholder="Example: Bid button shows error after deadline"></label>
-        <label>User you tested *
-          <select id="testedUserSelect" name="testedUsername" required>
-            <option value="">Choose the user you tested...</option>
+  </section>
+
+  <section class="card bg-base-100 shadow-sm">
+    <div class="card-body p-3">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <h2 class="card-title text-sm">Bug reports <span id="count" class="text-xs font-normal text-base-content/60"></span></h2>
+        <input id="search" type="search" placeholder="Search title, ID, module..." class="input input-sm w-full sm:w-64">
+      </div>
+
+      <div class="filters-bar grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-x-2.5 gap-y-1 items-end">
+        <fieldset class="fieldset p-0">
+          <legend class="fieldset-legend py-1 text-xs">Severity</legend>
+          <select id="severityFilter" class="select select-sm w-full">
+            <option value="">All severities</option><option>Blocker</option><option>Major</option><option>Minor</option>
           </select>
-          <span class="hint">Pick the user from the website list. Unit fills by itself. <button id="refreshUsersBtn" type="button" class="button secondary small">Refresh users</button></span>
-        </label>
-        <label>Unit *
-          <select id="testedUnitSelect" name="unit" required>
-            <option value="">Choose a unit...</option>
+        </fieldset>
+        <fieldset class="fieldset p-0">
+          <legend class="fieldset-legend py-1 text-xs">Priority</legend>
+          <select id="priorityFilter" class="select select-sm w-full">
+            <option value="">All priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option>
           </select>
-        </label>
-        <input id="nameDisplay" type="hidden" tabindex="-1">
-        <input id="unitDisplay" type="hidden" tabindex="-1">
-        <label>Module / Screen<input name="module" maxlength="80" placeholder="Example: Tenders / Bids / Evaluation"></label>
-        <label>Type
-          <select name="type">
-            <option>Functional</option><option>UI / Screen</option><option>Permission</option>
+        </fieldset>
+        <fieldset class="fieldset p-0">
+          <legend class="fieldset-legend py-1 text-xs">Type</legend>
+          <select id="typeFilter" class="select select-sm w-full">
+            <option value="">All types</option><option>Functional</option><option>UI / Screen</option><option>Permission</option>
             <option>Security</option><option>Data</option><option>Performance</option>
             <option>Report / Export</option><option>Document Upload</option><option>Notification</option><option>Other</option>
           </select>
+        </fieldset>
+        <fieldset class="fieldset p-0">
+          <legend class="fieldset-legend py-1 text-xs">Status</legend>
+          <select id="statusFilter" class="select select-sm w-full">
+            <option value="">All statuses</option><option>Open</option><option>In Progress</option><option>Fixed</option><option>Closed</option><option>Reopened</option>
+          </select>
+        </fieldset>
+        <fieldset class="fieldset p-0">
+          <legend class="fieldset-legend py-1 text-xs">Sort by</legend>
+          <select id="sortSelect" class="select select-sm w-full">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="severity">Severity: Blocker first</option>
+            <option value="priority">Priority: Critical first</option>
+            <option value="title">Title A to Z</option>
+          </select>
+        </fieldset>
+        <label class="label cursor-pointer justify-start gap-1.5 py-2 h-9">
+          <input id="mineOnly" type="checkbox" class="checkbox checkbox-primary checkbox-xs">
+          <span class="label-text text-xs font-semibold">My bugs only</span>
         </label>
-        <label>Priority
-          <select name="priority"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select>
-        </label>
-        <label>Severity
-          <select name="severity"><option>Minor</option><option selected>Major</option><option>Blocker</option></select>
-        </label>
-        <label>Status
-          <select name="status"><option>Open</option><option>In Progress</option><option>Fixed</option><option>Closed</option><option>Reopened</option></select>
-        </label>
+        <fieldset class="fieldset p-0">
+          <legend class="fieldset-legend py-1 text-xs">User</legend>
+          <select id="userFilter" class="select select-sm w-full"><option value="">All users</option></select>
+        </fieldset>
+        <fieldset class="fieldset p-0">
+          <legend class="fieldset-legend py-1 text-xs">Unit</legend>
+          <select id="unitFilter" class="select select-sm w-full"><option value="">All units</option></select>
+        </fieldset>
+      </div>
+      <div class="flex gap-1.5 flex-wrap mt-1.5 mb-2.5">
+        <button id="clearFiltersBtn" type="button" class="btn btn-ghost btn-xs">Clear filters</button>
+        <button id="expandAllBtn" type="button" class="btn btn-ghost btn-xs">Expand all</button>
+        <button id="shrinkAllBtn" type="button" class="btn btn-ghost btn-xs">Shrink all</button>
       </div>
 
-      <label>Description *<textarea name="description" required rows="3" placeholder="Write a short description of the problem."></textarea></label>
-      <label>Preconditions<textarea name="preconditions" rows="2" placeholder="What must be true before you start? Example: User is logged in as Bidder. Tender T-100 is open."></textarea></label>
-      <label>Steps to reproduce<textarea name="steps" rows="4" placeholder="1. Open Tenders.&#10;2. Click a tender.&#10;3. Click Submit Bid."></textarea></label>
-      <div class="grid two">
-        <label>Expected results<textarea name="expected" rows="3" placeholder="What must happen?"></textarea></label>
-        <label>Actual results<textarea name="actual" rows="3" placeholder="What happens now?"></textarea></label>
+      <div id="list" class="grid items-start gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
+      <p id="empty" class="text-xs text-base-content/60 mt-2">No bug reports yet.</p>
+
+      <div class="flex flex-wrap items-center gap-2 mt-3">
+        <div class="join">
+          <button id="prevPageBtn" type="button" class="join-item btn btn-xs" aria-label="Previous page">«</button>
+          <span id="pageInfo" class="join-item btn btn-xs btn-disabled pointer-events-none">Page 1 of 1</span>
+          <span id="pageNumbers" class="contents"></span>
+          <button id="nextPageBtn" type="button" class="join-item btn btn-xs" aria-label="Next page">»</button>
+        </div>
+        <label class="label gap-1.5">
+          <span class="label-text text-xs">Bugs per page</span>
+          <select id="pageSizeSelect" class="select select-sm w-20">
+            <option>6</option><option selected>9</option><option>12</option><option>24</option>
+          </select>
+        </label>
       </div>
-
-      <div id="existingPhotos" hidden>
-        <p class="hint" style="margin-bottom:6px">Photos now on this bug. Tick a photo to remove it when you save.</p>
-        <div id="existingList" class="existing-photos"></div>
-      </div>
-
-      <label>Photos / screenshots
-        <span class="hint">You can add up to 5 photos in total. Max 10 MB for one photo. On a phone, use the camera.</span>
-        <input id="photoInput" type="file" name="photos" accept="image/png,image/jpeg,image/gif,image/webp" multiple>
-      </label>
-      <div id="preview" class="preview"></div>
-      <p id="formError" class="error" role="alert"></p>
-      <p id="formOk" class="ok" role="status"></p>
-      <button id="submitBtn" type="submit" class="button primary">Submit bug report</button>
-    </form>
-  </section>
-
-  <section class="card">
-    <div class="list-head">
-      <h2>Bug reports <span id="count"></span></h2>
-      <input id="search" type="search" placeholder="Search title, ID, module...">
     </div>
-
-    <div class="filters">
-      <label>Severity
-        <select id="severityFilter">
-          <option value="">All severities</option><option>Blocker</option><option>Major</option><option>Minor</option>
-        </select>
-      </label>
-      <label>Priority
-        <select id="priorityFilter">
-          <option value="">All priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option>
-        </select>
-      </label>
-      <label>Type
-        <select id="typeFilter">
-          <option value="">All types</option><option>Functional</option><option>UI / Screen</option><option>Permission</option>
-          <option>Security</option><option>Data</option><option>Performance</option>
-          <option>Report / Export</option><option>Document Upload</option><option>Notification</option><option>Other</option>
-        </select>
-      </label>
-      <label>Status
-        <select id="statusFilter">
-          <option value="">All statuses</option><option>Open</option><option>In Progress</option><option>Fixed</option><option>Closed</option><option>Reopened</option>
-        </select>
-      </label>
-      <label>Sort by
-        <select id="sortSelect">
-          <option value="newest">Newest first</option>
-          <option value="oldest">Oldest first</option>
-          <option value="severity">Severity: Blocker first</option>
-          <option value="priority">Priority: Critical first</option>
-          <option value="title">Title A to Z</option>
-        </select>
-      </label>
-      <label class="check-label"><input id="mineOnly" type="checkbox"> My bugs only</label>
-      <label>User
-        <select id="userFilter"><option value="">All users</option></select>
-      </label>
-      <label>Unit
-        <select id="unitFilter"><option value="">All units</option></select>
-      </label>
-    </div>
-    <div class="filter-actions">
-      <button id="clearFiltersBtn" type="button" class="button secondary small">Clear filters</button>
-      <button id="expandAllBtn" type="button" class="button secondary small">Expand all</button>
-      <button id="shrinkAllBtn" type="button" class="button secondary small">Shrink all</button>
-    </div>
-
-    <div id="list" class="list"></div>
-    <p id="empty" class="hint">No bug reports yet.</p>
   </section>
 </main>
-<script src="app.js"></script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

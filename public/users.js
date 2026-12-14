@@ -1,36 +1,53 @@
-'use strict';
-const $ = (id) => document.getElementById(id);
-function esc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
+// Users & Units page. Shows the fetched website users and a Refresh button.
+import { $, esc } from './js/dom.js';
+import { api, refreshDirectoryData } from './js/api.js';
+import { PICK_KEY } from './js/store.js';
+
 let directory = { users: [], units: [] };
 
-function render() {
-  const q = $('search').value.trim().toLowerCase();
-  const users = (directory.users || []).filter((u) => !q || (u.username + ' ' + u.name + ' ' + u.unit).toLowerCase().includes(q));
-  const byUnit = new Map();
-  for (const u of users) { if (!byUnit.has(u.unit)) byUnit.set(u.unit, []); byUnit.get(u.unit).push(u); }
-  const order = (directory.units || []).map((u) => u.name).concat([...byUnit.keys()].filter((n) => !(directory.units || []).some((u) => u.name === n)));
-  let html = '';
-  for (const unitName of [...new Set(order)]) {
-    const members = byUnit.get(unitName) || [];
-    if (!members.length) continue;
-    html += '<div class="dir-unit"><h3>' + esc(unitName) + ' (' + members.length + ')</h3><div class="dir-users">' +
-      members.map((u) => '<div class="dir-card"><b>' + esc(u.name) + '</b><span class="hint">@' + esc(u.username) + '</span><br><span class="hint">' + esc(u.unit) + '</span>' +
-        '<br><button type="button" class="button secondary small" data-pick-user="' + esc(u.username) + '">Use this user</button></div>').join('') + '</div></div>';
+function byUnit(users) {
+  const groups = new Map();
+  for (const user of users) {
+    if (!groups.has(user.unit)) groups.set(user.unit, []);
+    groups.get(user.unit).push(user);
   }
-  $('list').innerHTML = html || '<p class="hint">No users found. Click Refresh.</p>';
-  $('count').textContent = users.length + ' shown';
+  return groups;
+}
+
+function unitCard(users) {
+  return '<div class="grid grid-cols-[repeat(auto-fill,minmax(190px,1fr))] gap-2">' + users.map((u) =>
+    '<div class="card bg-base-200"><div class="card-body p-2 gap-0.5"><b class="text-sm">' + esc(u.name) + '</b>' +
+    '<span class="text-xs text-base-content/60">@' + esc(u.username) + '</span>' +
+    '<span class="text-xs text-base-content/60">' + esc(u.unit) + '</span>' +
+    '<div class="card-actions mt-1"><button type="button" class="btn btn-ghost btn-xs" data-pick-user="' + esc(u.username) + '">Use this user</button></div></div></div>'
+  ).join('') + '</div>';
+}
+
+function render() {
+  const query = $('search').value.trim().toLowerCase();
+  const users = (directory.users || []).filter((u) =>
+    !query || (u.username + ' ' + u.name + ' ' + u.unit).toLowerCase().includes(query));
+
+  const groups = byUnit(users);
+  // Website unit order first, then any unit that only appears on a user.
+  const unitNames = (directory.units || []).map((u) => u.name).concat([...groups.keys()]);
+
+  let html = '';
+  for (const unitName of new Set(unitNames)) {
+    const members = groups.get(unitName);
+    if (!members) continue;
+    html += '<div class="mt-2.5"><h3 class="text-sm font-bold text-primary mb-1.5">' + esc(unitName) + ' (' + members.length + ')</h3>' + unitCard(members) + '</div>';
+  }
+
+  $('list').innerHTML = html || '<p class="text-xs text-base-content/60">No users found. Click Refresh.</p>';
   $('status').textContent = users.length + ' user(s) shown. Unit data comes from the website list (no passwords shown here).';
 }
 
 async function load() {
   $('status').textContent = 'Loading users...';
-  const me = await fetch('/api/auth/me');
-  if (!me.ok) { location.href = '/'; return; }
-  const res = await fetch('/api/directory');
-  if (!res.ok) { $('status').textContent = 'Please log in first.'; return; }
-  directory = await res.json();
+  const me = await api.me();
+  if (!me || !me.user) { location.href = '/'; return; }
+  directory = await api.directory();
   render();
 }
 
@@ -38,14 +55,12 @@ async function refresh() {
   $('status').textContent = 'Refreshing users and units...';
   $('refreshBtn').disabled = true;
   try {
-    const res = await fetch('/api/directory/refresh', { method: 'POST' });
-    const data = await res.json().catch(() => ({}));
-    if (data.directory) directory = data.directory;
-    else if (res.ok) { const r2 = await fetch('/api/directory'); if (r2.ok) directory = await r2.json(); }
+    const { directory: fresh, ok, error } = await refreshDirectoryData();
+    directory = fresh;
     render();
-    $('status').textContent = res.ok
+    $('status').textContent = ok
       ? 'List refreshed: ' + (directory.users || []).length + ' users, ' + (directory.units || []).length + ' units.'
-      : 'Refresh kept the saved list. ' + (data.error || '');
+      : 'Refresh kept the saved list. ' + error;
   } catch (err) {
     $('status').textContent = 'Refresh failed: ' + err.message;
   } finally {
@@ -58,7 +73,7 @@ $('search').addEventListener('input', render);
 $('list').addEventListener('click', (e) => {
   const username = e.target.getAttribute('data-pick-user');
   if (!username) return;
-  try { localStorage.setItem('tms_picked_tester', username); } catch (_) {}
+  try { localStorage.setItem(PICK_KEY, username); } catch (_) { /* storage is optional */ }
   location.href = '/';
 });
 

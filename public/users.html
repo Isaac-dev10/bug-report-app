@@ -6,30 +6,29 @@
 <title>Users and Units — Tender Management System</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header>
-  <div>
-    <h1>Tender Management System</h1>
-    <p>Users &amp; Units</p>
+<body class="bg-base-200 text-base-content">
+<header class="app-header bg-primary text-primary-content">
+  <div class="flex-1 min-w-0 leading-tight">
+    <div class="text-sm font-bold">Tender Management System</div>
+    <div class="text-xs opacity-80">Users &amp; Units</div>
   </div>
-  <div class="head-actions">
-    <a class="button secondary" href="/">Back to bug report</a>
-    <button id="refreshBtn" type="button" class="button primary">Refresh</button>
-  </div>
+  <nav class="app-header-actions">
+    <a class="btn btn-ghost btn-xs text-primary-content" href="/">Back to bug report</a>
+    <button id="refreshBtn" type="button" class="btn btn-primary btn-xs">Refresh</button>
+  </nav>
 </header>
 
-<main id="usersMain">
-  <section class="card">
-    <div class="list-head">
-      <h2>Fetched users from the website</h2>
-      <span id="count" class="hint"></span>
+<main id="usersMain" class="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-6">
+  <section class="card bg-base-100 shadow-sm">
+    <div class="card-body p-3">
+      <h2 class="card-title text-sm">Fetched users from the website</h2>
+      <p class="text-xs text-base-content/60">Click Refresh to get a fresh list from the website. Click “Use this user” to go back and fill the bug form.</p>
+      <p id="status" class="text-xs text-base-content/60" role="status"></p>
+      <input id="search" type="search" placeholder="Search username, user name, or unit..." class="input input-sm w-full">
+      <div id="list" class="mt-1"></div>
     </div>
-    <p class="hint">Click Refresh to get a fresh list from the website. Click “Use this user” to go back and fill the bug form.</p>
-    <p id="status" class="hint" role="status"></p>
-    <input id="search" type="search" placeholder="Search username, user name, or unit...">
-    <div id="list"></div>
   </section>
 </main>
-<script src="users.js"></script>
+<script type="module" src="users.js"></script>
 </body>
 </html>
